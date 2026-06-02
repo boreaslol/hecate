@@ -1,0 +1,207 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model EmployeePolicy {
+  id                 String   @id @default(cuid())
+  employeeId         String   @unique
+  employeeEmail      String?
+  teamId             String
+  role               String?
+  permissionLevel    String
+  maxTier            String
+  monthlyBudgetUsd   Decimal  @db.Decimal(12, 2)
+  monthlyTokenBudget Int      @default(1000000)
+  canHandleSensitive Boolean  @default(false)
+  canUseReasoning    Boolean  @default(false)
+  allowedIntents     Json
+  blockedIntents     Json
+  allowedCapabilities Json    @default("[]")
+  blockedCapabilities Json    @default("[]")
+  modelOverrides     Json
+  mediaQuota          Json    @default("{}")
+  enabled            Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@index([teamId])
+}
+
+model TeamPolicy {
+  id                               String   @id @default(cuid())
+  teamId                           String   @unique
+  teamName                         String
+  defaultMaxTier                   String
+  teamBudgetUsd                    Decimal  @db.Decimal(12, 2)
+  monthlyTokenBudget               Int      @default(10000000)
+  allowedProviders                 Json
+  blockedProvidersForSensitiveData Json
+  auditRequiredFor                 Json
+  sensitivePolicy                  Json
+  allowedCapabilities              Json     @default("[]")
+  blockedCapabilities              Json     @default("[]")
+  mediaQuota                       Json     @default("{}")
+  mediaAuditPolicy                 Json     @default("{}")
+  enabled                          Boolean  @default(true)
+  createdAt                        DateTime @default(now())
+  updatedAt                        DateTime @updatedAt
+}
+
+model RouterAuditLog {
+  id                   String   @id @default(cuid())
+  requestId            String
+  litellmCallId        String?
+  employeeId           String
+  teamId               String
+  apiKeyHash           String?
+  requestedModel       String
+  routedModel          String?
+  executionModel       String?
+  routingProfile       String?
+  routeVariant         String?
+  routeTags            Json     @default("[]")
+  decision             String
+  intent               String
+  difficulty           String
+  sensitivity          String
+  risk                 String
+  confidence           Float
+  reasonCodes          Json
+  humanMessage         String
+  controls             Json
+  monthlySpendUsd      Decimal? @db.Decimal(12, 4)
+  remainingBudgetUsd   Decimal? @db.Decimal(12, 4)
+  monthlyTokensUsed    Int?
+  remainingTokens      Int?
+  latestUserTextHash   String?
+  latestUserTextLength Int?
+  promptExcerpt        String?
+  latencyMs            Int
+  createdAt            DateTime @default(now())
+
+  @@index([employeeId, createdAt])
+  @@index([teamId, createdAt])
+  @@index([requestId])
+}
+
+model RouterDecisionCache {
+  id           String   @id @default(cuid())
+  cacheKey     String   @unique
+  decisionJson Json
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+
+  @@index([expiresAt])
+}
+
+model LlmInteraction {
+  id                       String                  @id @default(cuid())
+  requestId                String                  @unique
+  litellmCallId            String?
+  employeeId               String
+  teamId                   String
+  apiKeyHash               String?
+  clientApp                String?
+  channel                  String?
+  userAgent                String?
+  requestedModel           String
+  routedModel              String?
+  executionModel           String?
+  routingProfile           String?
+  routeVariant             String?
+  routeTags                Json                    @default("[]")
+  decision                 String?
+  status                   String                  @default("pending")
+  intent                   String?
+  difficulty               String?
+  sensitivity              String?
+  risk                     String?
+  reasonCodes              Json                    @default("[]")
+  promptHash               String?
+  promptLength             Int?
+  requestRedactedPreview   String?
+  responseRedactedPreview  String?
+  requestBodyEncrypted     Json?
+  responseEncrypted        Json?
+  errorEncrypted           Json?
+  inputTokens              Int?
+  outputTokens             Int?
+  totalTokens              Int?
+  latencyMs                Int?
+  retentionUntil           DateTime?
+  createdAt                DateTime                @default(now())
+  updatedAt                DateTime                @updatedAt
+  messages                 LlmInteractionMessage[]
+  readAudits               LlmInteractionReadAudit[]
+
+  @@index([employeeId, createdAt])
+  @@index([teamId, createdAt])
+  @@index([status, createdAt])
+  @@index([retentionUntil])
+}
+
+model LlmInteractionMessage {
+  id                       String         @id @default(cuid())
+  interactionId            String
+  interaction              LlmInteraction @relation(fields: [interactionId], references: [id], onDelete: Cascade)
+  role                     String
+  sequence                 Int
+  contentHash              String?
+  contentLength            Int?
+  contentRedactedPreview   String?
+  contentEncrypted         Json?
+  createdAt                DateTime       @default(now())
+
+  @@index([interactionId, sequence])
+}
+
+model LlmInteractionReadAudit {
+  id               String         @id @default(cuid())
+  interactionId    String
+  interaction      LlmInteraction @relation(fields: [interactionId], references: [id], onDelete: Cascade)
+  requestId        String
+  requesterIp      String?
+  includeContent   Boolean
+  createdAt        DateTime       @default(now())
+
+  @@index([interactionId, createdAt])
+  @@index([requestId, createdAt])
+}
+
+model MediaAuditLog {
+  id                     String   @id @default(cuid())
+  requestId              String
+  employeeId             String
+  teamId                 String
+  apiKeyHash             String?
+  capability             String
+  provider               String
+  requestedModel         String
+  routedModel            String?
+  decision               String
+  sensitivity            String
+  risk                   String
+  reasonCodes            Json
+  humanMessage           String
+  controls               Json
+  monthlyRequestCount    Int?
+  monthlyRequestLimit    Int?
+  promptHash             String?
+  promptLength           Int?
+  promptExcerpt          String?
+  inputMediaRefs         Json
+  outputMediaRefs        Json
+  mediaStorage           Json
+  latencyMs              Int
+  createdAt              DateTime @default(now())
+
+  @@index([employeeId, createdAt])
+  @@index([teamId, createdAt])
+  @@index([requestId])
+  @@index([capability, createdAt])
+}

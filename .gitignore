@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.secrets/
+.DS_Store
+coverage/
+*.log
+policy-router/generated/
+policy-router/.env
+policy-router/.env.*
+!policy-router/.env.example
+postgres_data/
+runtime/

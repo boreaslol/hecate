@@ -1,0 +1,395 @@
+model_list:
+  - model_name: cheap-chat
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_MODEL_CHEAP
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+
+  - model_name: standard-chat
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_MODEL_STANDARD
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+
+  - model_name: coding-chat
+    litellm_params:
+      model: os.environ/MINIMAX_MODEL_CODING
+      api_base: os.environ/MINIMAX_API_BASE
+      api_key: os.environ/MINIMAX_API_KEY
+
+  - model_name: strong-chat
+    litellm_params:
+      model: os.environ/MINIMAX_MODEL_STRONG
+      api_base: os.environ/MINIMAX_API_BASE
+      api_key: os.environ/MINIMAX_API_KEY
+
+  - model_name: reasoning-chat
+    litellm_params:
+      model: os.environ/MINIMAX_MODEL_REASONING
+      api_base: os.environ/MINIMAX_API_BASE
+      api_key: os.environ/MINIMAX_API_KEY
+
+  - model_name: private-sensitive-chat
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_MODEL_PRIVATE
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+
+  - model_name: doubao-seed-2-mini
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_MODEL_CHEAP
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+
+  - model_name: doubao-seed-2-pro
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_MODEL_PRIVATE
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+
+  - model_name: deepseek-v4-flash
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_MODEL_DEEPSEEK_V4_FLASH
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+
+  - model_name: kimi-k2-6
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_MODEL_KIMI_K2_6
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+
+  - model_name: glm-5-1
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_MODEL_GLM_5_1
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+
+  - model_name: deepseek-v4-pro
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_MODEL_DEEPSEEK_V4_PRO
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+
+  - model_name: minimax-m2-7-fast
+    litellm_params:
+      model: os.environ/MINIMAX_MODEL_CODING
+      api_base: os.environ/MINIMAX_API_BASE
+      api_key: os.environ/MINIMAX_API_KEY
+
+  - model_name: minimax-m2-7
+    litellm_params:
+      model: os.environ/MINIMAX_MODEL_STRONG
+      api_base: os.environ/MINIMAX_API_BASE
+      api_key: os.environ/MINIMAX_API_KEY
+
+  - model_name: minimax-m2-7-volcengine
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_MODEL_MINIMAX_M2_7
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+
+  - model_name: minimax-m3
+    litellm_params:
+      model: os.environ/MINIMAX_TOKEN_PLAN_MODEL_M3
+      api_base: os.environ/MINIMAX_TOKEN_PLAN_API_BASE
+      api_key: os.environ/MINIMAX_TOKEN_PLAN_API_KEY
+
+  - model_name: cheap-chat-volcengine-seed2-mini
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_MODEL_CHEAP
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: standard-chat-volcengine-deepseek-v4-flash
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_MODEL_DEEPSEEK_V4_FLASH
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: coding-chat-volcengine-kimi-k2-6
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_MODEL_KIMI_K2_6
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: coding-chat-volcengine-minimax-m2-7
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_MODEL_MINIMAX_M2_7
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: coding-chat-volcengine-glm-5-1
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_MODEL_GLM_5_1
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: coding-chat-volcengine-deepseek-v4-pro
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_MODEL_DEEPSEEK_V4_PRO
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: strong-chat-volcengine-glm-5-1
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_MODEL_GLM_5_1
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: strong-chat-volcengine-deepseek-v4-pro
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_MODEL_DEEPSEEK_V4_PRO
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: reasoning-chat-volcengine-glm-5-1
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_MODEL_GLM_5_1
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: reasoning-chat-volcengine-deepseek-v4-pro
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_MODEL_DEEPSEEK_V4_PRO
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: cheap-chat-anthropic
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_CHEAP
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: standard-chat-anthropic
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_STANDARD
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: coding-chat-anthropic
+    litellm_params:
+      model: os.environ/MINIMAX_ANTHROPIC_MODEL_CODING
+      api_base: os.environ/MINIMAX_ANTHROPIC_API_BASE
+      api_key: os.environ/MINIMAX_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: strong-chat-anthropic
+    litellm_params:
+      model: os.environ/MINIMAX_ANTHROPIC_MODEL_STRONG
+      api_base: os.environ/MINIMAX_ANTHROPIC_API_BASE
+      api_key: os.environ/MINIMAX_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: reasoning-chat-anthropic
+    litellm_params:
+      model: os.environ/MINIMAX_ANTHROPIC_MODEL_REASONING
+      api_base: os.environ/MINIMAX_ANTHROPIC_API_BASE
+      api_key: os.environ/MINIMAX_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: private-sensitive-chat-anthropic
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_PRIVATE
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: doubao-seed-2-mini-anthropic
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_CHEAP
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: doubao-seed-2-pro-anthropic
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_PRIVATE
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: deepseek-v4-flash-anthropic
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_DEEPSEEK_V4_FLASH
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: kimi-k2-6-anthropic
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_KIMI_K2_6
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: glm-5-1-anthropic
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_GLM_5_1
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: deepseek-v4-pro-anthropic
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_DEEPSEEK_V4_PRO
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: minimax-m2-7-fast-anthropic
+    litellm_params:
+      model: os.environ/MINIMAX_ANTHROPIC_MODEL_CODING
+      api_base: os.environ/MINIMAX_ANTHROPIC_API_BASE
+      api_key: os.environ/MINIMAX_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: minimax-m2-7-anthropic
+    litellm_params:
+      model: os.environ/MINIMAX_ANTHROPIC_MODEL_STRONG
+      api_base: os.environ/MINIMAX_ANTHROPIC_API_BASE
+      api_key: os.environ/MINIMAX_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: minimax-m2-7-volcengine-anthropic
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_MINIMAX_M2_7
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: minimax-m3-anthropic
+    litellm_params:
+      model: os.environ/MINIMAX_TOKEN_PLAN_ANTHROPIC_MODEL_M3
+      api_base: os.environ/MINIMAX_TOKEN_PLAN_ANTHROPIC_API_BASE
+      api_key: os.environ/MINIMAX_TOKEN_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: cheap-chat-volcengine-seed2-mini-anthropic
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_CHEAP
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: standard-chat-volcengine-deepseek-v4-flash-anthropic
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_DEEPSEEK_V4_FLASH
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: coding-chat-volcengine-kimi-k2-6-anthropic
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_KIMI_K2_6
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: coding-chat-volcengine-minimax-m2-7-anthropic
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_MINIMAX_M2_7
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: coding-chat-volcengine-glm-5-1-anthropic
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_GLM_5_1
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: coding-chat-volcengine-deepseek-v4-pro-anthropic
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_DEEPSEEK_V4_PRO
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: strong-chat-volcengine-glm-5-1-anthropic
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_GLM_5_1
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: strong-chat-volcengine-deepseek-v4-pro-anthropic
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_DEEPSEEK_V4_PRO
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: reasoning-chat-volcengine-glm-5-1-anthropic
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_GLM_5_1
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+  - model_name: reasoning-chat-volcengine-deepseek-v4-pro-anthropic
+    litellm_params:
+      model: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_DEEPSEEK_V4_PRO
+      api_base: os.environ/VOLCENGINE_AGENT_PLAN_ANTHROPIC_API_BASE
+      api_key: os.environ/VOLCENGINE_AGENT_PLAN_API_KEY
+    model_info:
+      hidden: true
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL
+
+litellm_settings:
+  callbacks:
+    - policy_router_hook.proxy_handler_instance
+  turn_off_message_logging: true
+  redact_user_api_key_info: true
+  drop_params: true

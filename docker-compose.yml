@@ -1,0 +1,143 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: llm
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-hecate_dev_password}
+      POSTGRES_DB: ai_gateway
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U llm -d ai_gateway"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  policy-router:
+    build: ./policy-router
+    ports:
+      - "4100:4100"
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://llm:${POSTGRES_PASSWORD:-hecate_dev_password}@postgres:5432/ai_gateway?schema=policy_router
+      REDIS_URL: redis://redis:6379
+      ROUTER_ADMIN_KEY: ${ROUTER_ADMIN_KEY:-hecate-local-router-admin-placeholder}
+      ROUTER_WEB_USERNAME: admin
+      ROUTER_WEB_PASSWORD: ${ROUTER_WEB_PASSWORD:-hecate-local-web-password-placeholder}
+      LITELLM_BASE_URL: http://litellm:4000
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:-hecate-local-litellm-master-placeholder}
+      TZ: ${TZ:-UTC}
+      LOG_LEVEL: info
+      ENABLE_PROMPT_AUDIT: "false"
+      STORE_FULL_INTERACTIONS: "true"
+      INTERACTION_RETENTION_DAYS: "30"
+      LLM_INTERACTION_ENCRYPTION_KEY: ${LLM_INTERACTION_ENCRYPTION_KEY:-hecate-local-interaction-encryption-placeholder}
+      MEDIA_AUDIT_STORAGE_DIR: /var/lib/policy-router/media-audit
+    volumes:
+      - media_audit_data:/var/lib/policy-router/media-audit
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  litellm:
+    image: ghcr.io/berriai/litellm:main-latest
+    ports:
+      - "4000:4000"
+    environment:
+      DATABASE_URL: postgresql://llm:${POSTGRES_PASSWORD:-hecate_dev_password}@postgres:5432/ai_gateway
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:-hecate-local-litellm-master-placeholder}
+      VOLCENGINE_API_KEY: ${VOLCENGINE_API_KEY:-}
+      VOLCENGINE_API_BASE: ${VOLCENGINE_API_BASE:-https://ark.cn-beijing.volces.com/api/v3}
+      VOLCENGINE_AGENT_PLAN_API_KEY: ${VOLCENGINE_AGENT_PLAN_API_KEY:-${VOLCENGINE_API_KEY:-}}
+      VOLCENGINE_AGENT_PLAN_API_BASE: ${VOLCENGINE_AGENT_PLAN_API_BASE:-https://ark.cn-beijing.volces.com/api/plan/v3}
+      VOLCENGINE_AGENT_PLAN_MODEL_CHEAP: ${VOLCENGINE_AGENT_PLAN_MODEL_CHEAP:-openai/doubao-seed-2.0-mini}
+      VOLCENGINE_AGENT_PLAN_MODEL_STANDARD: ${VOLCENGINE_AGENT_PLAN_MODEL_STANDARD:-openai/deepseek-v4-flash}
+      VOLCENGINE_AGENT_PLAN_MODEL_PRIVATE: ${VOLCENGINE_AGENT_PLAN_MODEL_PRIVATE:-openai/doubao-seed-2.0-pro}
+      VOLCENGINE_AGENT_PLAN_MODEL_DEEPSEEK_V4_FLASH: ${VOLCENGINE_AGENT_PLAN_MODEL_DEEPSEEK_V4_FLASH:-openai/deepseek-v4-flash}
+      VOLCENGINE_AGENT_PLAN_MODEL_KIMI_K2_6: ${VOLCENGINE_AGENT_PLAN_MODEL_KIMI_K2_6:-openai/kimi-k2.6}
+      VOLCENGINE_AGENT_PLAN_MODEL_MINIMAX_M2_7: ${VOLCENGINE_AGENT_PLAN_MODEL_MINIMAX_M2_7:-openai/minimax-m2.7}
+      VOLCENGINE_AGENT_PLAN_MODEL_GLM_5_1: ${VOLCENGINE_AGENT_PLAN_MODEL_GLM_5_1:-openai/glm-5.1}
+      VOLCENGINE_AGENT_PLAN_MODEL_DEEPSEEK_V4_PRO: ${VOLCENGINE_AGENT_PLAN_MODEL_DEEPSEEK_V4_PRO:-openai/deepseek-v4-pro}
+      VOLCENGINE_AGENT_PLAN_ANTHROPIC_API_BASE: ${VOLCENGINE_AGENT_PLAN_ANTHROPIC_API_BASE:-https://ark.cn-beijing.volces.com/api/plan}
+      VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_CHEAP: ${VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_CHEAP:-anthropic/doubao-seed-2.0-mini}
+      VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_STANDARD: ${VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_STANDARD:-anthropic/deepseek-v4-flash}
+      VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_PRIVATE: ${VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_PRIVATE:-anthropic/doubao-seed-2.0-pro}
+      VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_DEEPSEEK_V4_FLASH: ${VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_DEEPSEEK_V4_FLASH:-anthropic/deepseek-v4-flash}
+      VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_KIMI_K2_6: ${VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_KIMI_K2_6:-anthropic/kimi-k2.6}
+      VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_MINIMAX_M2_7: ${VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_MINIMAX_M2_7:-anthropic/minimax-m2.7}
+      VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_GLM_5_1: ${VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_GLM_5_1:-anthropic/glm-5.1}
+      VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_DEEPSEEK_V4_PRO: ${VOLCENGINE_AGENT_PLAN_ANTHROPIC_MODEL_DEEPSEEK_V4_PRO:-anthropic/deepseek-v4-pro}
+      VOLCENGINE_MODEL_CHEAP: ${VOLCENGINE_MODEL_CHEAP:-openai/doubao-seed-2.0-mini}
+      VOLCENGINE_MODEL_STANDARD: ${VOLCENGINE_MODEL_STANDARD:-openai/deepseek-v4-flash}
+      VOLCENGINE_MODEL_PRIVATE: ${VOLCENGINE_MODEL_PRIVATE:-openai/doubao-seed-2.0-pro}
+      VOLCENGINE_MODEL_DEEPSEEK_V4_FLASH: ${VOLCENGINE_MODEL_DEEPSEEK_V4_FLASH:-openai/deepseek-v4-flash}
+      VOLCENGINE_MODEL_KIMI_K2_6: ${VOLCENGINE_MODEL_KIMI_K2_6:-openai/kimi-k2.6}
+      VOLCENGINE_MODEL_MINIMAX_M2_7: ${VOLCENGINE_MODEL_MINIMAX_M2_7:-openai/minimax-m2.7}
+      VOLCENGINE_MODEL_GLM_5_1: ${VOLCENGINE_MODEL_GLM_5_1:-openai/glm-5.1}
+      VOLCENGINE_MODEL_DEEPSEEK_V4_PRO: ${VOLCENGINE_MODEL_DEEPSEEK_V4_PRO:-openai/deepseek-v4-pro}
+      VOLCENGINE_ANTHROPIC_API_BASE: ${VOLCENGINE_ANTHROPIC_API_BASE:-https://ark.cn-beijing.volces.com/api/plan}
+      VOLCENGINE_ANTHROPIC_MODEL_CHEAP: ${VOLCENGINE_ANTHROPIC_MODEL_CHEAP:-anthropic/doubao-seed-2.0-mini}
+      VOLCENGINE_ANTHROPIC_MODEL_STANDARD: ${VOLCENGINE_ANTHROPIC_MODEL_STANDARD:-anthropic/deepseek-v4-flash}
+      VOLCENGINE_ANTHROPIC_MODEL_PRIVATE: ${VOLCENGINE_ANTHROPIC_MODEL_PRIVATE:-anthropic/doubao-seed-2.0-pro}
+      VOLCENGINE_ANTHROPIC_MODEL_DEEPSEEK_V4_FLASH: ${VOLCENGINE_ANTHROPIC_MODEL_DEEPSEEK_V4_FLASH:-anthropic/deepseek-v4-flash}
+      VOLCENGINE_ANTHROPIC_MODEL_KIMI_K2_6: ${VOLCENGINE_ANTHROPIC_MODEL_KIMI_K2_6:-anthropic/kimi-k2.6}
+      VOLCENGINE_ANTHROPIC_MODEL_MINIMAX_M2_7: ${VOLCENGINE_ANTHROPIC_MODEL_MINIMAX_M2_7:-anthropic/minimax-m2.7}
+      VOLCENGINE_ANTHROPIC_MODEL_GLM_5_1: ${VOLCENGINE_ANTHROPIC_MODEL_GLM_5_1:-anthropic/glm-5.1}
+      VOLCENGINE_ANTHROPIC_MODEL_DEEPSEEK_V4_PRO: ${VOLCENGINE_ANTHROPIC_MODEL_DEEPSEEK_V4_PRO:-anthropic/deepseek-v4-pro}
+      VOLCENGINE_EMBEDDING_MODEL: ${VOLCENGINE_EMBEDDING_MODEL:-doubao-embedding-vision}
+      VOLCENGINE_IMAGE_MODEL: ${VOLCENGINE_IMAGE_MODEL:-doubao-seedream-5.0-lite}
+      VOLCENGINE_VIDEO_MODEL: ${VOLCENGINE_VIDEO_MODEL:-doubao-seedance-2.0-fast}
+      VOLCENGINE_IMAGE_GENERATION_URL: ${VOLCENGINE_IMAGE_GENERATION_URL:-https://ark.cn-beijing.volces.com/api/plan/v3/images/generations}
+      VOLCENGINE_VIDEO_TASKS_URL: ${VOLCENGINE_VIDEO_TASKS_URL:-https://ark.cn-beijing.volces.com/api/plan/v3/contents/generations/tasks}
+      MINIMAX_API_KEY: ${MINIMAX_API_KEY:-}
+      MINIMAX_API_BASE: ${MINIMAX_API_BASE:-https://api.minimax.io/v1}
+      MINIMAX_MODEL_CODING: ${MINIMAX_MODEL_CODING:-openai/MiniMax-M2.7-highspeed}
+      MINIMAX_MODEL_STRONG: ${MINIMAX_MODEL_STRONG:-openai/MiniMax-M2.7}
+      MINIMAX_MODEL_REASONING: ${MINIMAX_MODEL_REASONING:-openai/MiniMax-M2.7}
+      MINIMAX_ANTHROPIC_API_BASE: ${MINIMAX_ANTHROPIC_API_BASE:-https://api.minimax.io/anthropic}
+      MINIMAX_ANTHROPIC_MODEL_CODING: ${MINIMAX_ANTHROPIC_MODEL_CODING:-anthropic/MiniMax-M2.7-highspeed}
+      MINIMAX_ANTHROPIC_MODEL_STRONG: ${MINIMAX_ANTHROPIC_MODEL_STRONG:-anthropic/MiniMax-M2.7}
+      MINIMAX_ANTHROPIC_MODEL_REASONING: ${MINIMAX_ANTHROPIC_MODEL_REASONING:-anthropic/MiniMax-M2.7}
+      MINIMAX_TOKEN_PLAN_API_KEY: ${MINIMAX_TOKEN_PLAN_API_KEY:-}
+      MINIMAX_TOKEN_PLAN_API_BASE: ${MINIMAX_TOKEN_PLAN_API_BASE:-https://api.minimax.io/v1}
+      MINIMAX_TOKEN_PLAN_MODEL_M3: ${MINIMAX_TOKEN_PLAN_MODEL_M3:-openai/MiniMax-M3}
+      MINIMAX_TOKEN_PLAN_ANTHROPIC_API_BASE: ${MINIMAX_TOKEN_PLAN_ANTHROPIC_API_BASE:-https://api.minimax.io/anthropic}
+      MINIMAX_TOKEN_PLAN_ANTHROPIC_MODEL_M3: ${MINIMAX_TOKEN_PLAN_ANTHROPIC_MODEL_M3:-anthropic/MiniMax-M3}
+      POLICY_ROUTER_URL: http://policy-router:4100/v1/llm-router/decision
+      POLICY_ROUTER_ADMIN_KEY: ${ROUTER_ADMIN_KEY:-hecate-local-router-admin-placeholder}
+      STORE_MODEL_IN_DB: "True"
+    volumes:
+      - ./litellm/config.yaml:/app/config.yaml
+      - ./litellm/hooks/policy_router_hook.py:/app/policy_router_hook.py
+    command: ["--config", "/app/config.yaml"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      policy-router:
+        condition: service_started
+
+  adminer:
+    image: adminer:4
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  media_audit_data:
